@@ -1,5 +1,10 @@
 (async function () {
   const root = document.getElementById('episodes-root');
+  const trackEvent = (name, params) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+  };
   try {
     const res = await fetch('episodes.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Failed to load episodes.json');
@@ -11,15 +16,19 @@
       card.className = 'episode-card';
       card.id = ep.id;
 
-      const filesHtml = ep.files.map((f) => `
-        <a class="file-btn" href="${f.path}" download="${f.filename}">
+      const filesHtml = ep.files.map((f) => {
+        const dotIdx = f.filename.lastIndexOf('.');
+        const ext = dotIdx >= 0 ? f.filename.slice(dotIdx).toLowerCase() : '.file';
+        return `
+        <a class="file-btn" href="${f.path}" download="${f.filename}" data-filename="${f.filename}" data-ext="${ext.slice(1)}">
           <div>
             <span class="file-name">${f.label}</span>
             <span class="file-sub">${f.filename} · ${f.size} · SHA-256 ${f.sha256}</span>
           </div>
-          <span class="dl-tag">⬇ .xlsx</span>
+          <span class="dl-tag">⬇ ${ext}</span>
         </a>
-      `).join('');
+      `;
+      }).join('');
 
       card.innerHTML = `
         <div class="ep-top">
@@ -53,11 +62,36 @@
         </div>
       `;
 
+      card.querySelectorAll('.file-btn').forEach((link) => {
+        link.addEventListener('click', () => {
+          trackEvent('practice_file_download', {
+            episode_id: ep.id,
+            episode_number: ep.number,
+            file_name: link.dataset.filename,
+            file_extension: link.dataset.ext,
+          });
+        });
+      });
+
+      const thumbLink = card.querySelector('.ep-thumb-link');
+      if (thumbLink) {
+        thumbLink.addEventListener('click', () => {
+          trackEvent('watch_video_click', {
+            episode_id: ep.id,
+            episode_number: ep.number,
+          });
+        });
+      }
+
       const pre = card.querySelector('.prompt-box');
       pre.textContent = ep.prompt;
 
       const btn = card.querySelector('.copy-btn');
       btn.addEventListener('click', async () => {
+        trackEvent('copy_prompt', {
+          episode_id: ep.id,
+          episode_number: ep.number,
+        });
         try {
           await navigator.clipboard.writeText(ep.prompt);
           btn.textContent = '✓ Copied!';
