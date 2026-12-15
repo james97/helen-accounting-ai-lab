@@ -10,10 +10,12 @@ Reads episodes.json and generates:
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import pathlib
 import re
+import subprocess
 from urllib.parse import parse_qs, urlparse
 
 BASE_URL = "https://james97.github.io/helen-accounting-ai-lab"
@@ -435,20 +437,47 @@ def render_episode_page(ep: dict, episodes: list[dict], index: int) -> str:
 """
 
 
-def render_sitemap(episodes: list[dict]) -> str:
-    latest_date = max(ep["date"] for ep in episodes)
+def git_lastmod_date(rel_path: str, today_iso: str) -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", rel_path],
+            cwd=SITE_DIR,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out):
+            return min(out, today_iso)
+    except Exception:
+        pass
+    return today_iso
+
+
+def write_if_changed(target: pathlib.Path, content: str, today_iso: str) -> str:
+    rel = target.relative_to(SITE_DIR).as_posix()
+    existed = target.is_file()
+    changed = (not existed) or (target.read_text(encoding="utf-8") != content)
+    if changed:
+        target.write_text(content, encoding="utf-8")
+        return today_iso
+    return git_lastmod_date(rel, today_iso)
+
+
+def render_sitemap(episodes: list[dict], lastmod_map: dict[str, str], today_iso: str) -> str:
+    home_lastmod = min(lastmod_map["index.html"], today_iso)
     entries = [
         f"""  <url>
     <loc>{BASE_URL}/</loc>
-    <lastmod>{latest_date}</lastmod>
+    <lastmod>{home_lastmod}</lastmod>
     <priority>1.0</priority>
   </url>"""
     ]
     for ep in episodes:
+        rel = f"{ep['slug']}/index.html"
+        ep_lastmod = min(lastmod_map[rel], today_iso)
         entries.append(
             f"""  <url>
     <loc>{BASE_URL}/{ep['slug']}/</loc>
-    <lastmod>{ep['date']}</lastmod>
+    <lastmod>{ep_lastmod}</lastmod>
     <priority>0.9</priority>
   </url>"""
         )
@@ -487,21 +516,31 @@ def main() -> None:
             if not fp.is_file():
                 raise FileNotFoundError(f"Missing practice file: {fp}")
 
-    (SITE_DIR / "index.html").write_text(render_homepage(episodes), encoding="utf-8")
+    today_iso = datetime.date.today().isoformat()
+    lastmod_map: dict[str, str] = {}
+
+    lastmod_map["index.html"] = write_if_changed(
+        SITE_DIR / "index.html", render_homepage(episodes), today_iso
+    )
 
     for idx, ep in enumerate(episodes):
         ep_dir = SITE_DIR / ep["slug"]
         ep_dir.mkdir(parents=True, exist_ok=True)
-        (ep_dir / "index.html").write_text(
-            render_episode_page(ep, episodes, idx), encoding="utf-8"
+        rel = f"{ep['slug']}/index.html"
+        lastmod_map[rel] = write_if_changed(
+            ep_dir / "index.html",
+            render_episode_page(ep, episodes, idx),
+            today_iso,
         )
 
-    (SITE_DIR / "sitemap.xml").write_text(render_sitemap(episodes), encoding="utf-8")
+    (SITE_DIR / "sitemap.xml").write_text(
+        render_sitemap(episodes, lastmod_map, today_iso), encoding="utf-8"
+    )
     (SITE_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
 
-    print(f"Built index.html, {len(episodes)} episode pages, sitemap.xml, and robots.txt.")
+    print(f"Built index.html, {len(episodes)} episode pages, sitemap.xml (cap {today_iso}), and robots.txt.")
     for ep in episodes:
-        print(f"  /{ep['slug']}/ -> {ep['seoTitle']}")
+        print(f"  /{ep['slug']}/ -> {ep['seoTitle']} (lastmod={lastmod_map[ep['slug'] + '/index.html']})")
 
 
 if __name__ == "__main__":
