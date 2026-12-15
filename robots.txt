@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://james97.github.io/helen-accounting-ai-lab/sitemap.xml
