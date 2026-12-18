@@ -129,6 +129,11 @@ def render_homepage(episodes: list[dict]) -> str:
         prompt_heading_id = f"prompt-heading-{ep['id']}"
         img_attrs = 'fetchpriority="high"' if idx == 0 else 'loading="lazy"'
         files_html = render_file_buttons(ep, prefix="")
+        yt_btn_html = (
+            f'<a class="yt-inline-link" href="{esc(ep["youtubeUrl"])}" target="_blank" rel="noopener" data-track="watch_video" data-episode-id="{esc(ep["id"])}" data-episode-number="{esc(ep["number"])}">▶ Watch on YouTube</a>'
+            if ep.get("youtubeUrl")
+            else f'<a class="yt-inline-link" href="{esc(CHANNEL_URL)}" target="_blank" rel="noopener">▶ Releasing {esc(ep["date"])} on YouTube</a>'
+        )
         cards.append(
             f"""      <article class="episode-card" id="{esc(ep['id'])}">
         <div class="ep-top">
@@ -147,7 +152,7 @@ def render_homepage(episodes: list[dict]) -> str:
             <div class="ep-result">✓ {esc(ep['keyResult'])}</div>
             <div class="ep-actions">
               <a class="kit-link-btn" href="{esc(ep_href)}">Open Full Guide, Video &amp; Prompt →</a>
-              <a class="yt-inline-link" href="{esc(ep['youtubeUrl'])}" target="_blank" rel="noopener" data-track="watch_video" data-episode-id="{esc(ep['id'])}" data-episode-number="{esc(ep['number'])}">▶ Watch on YouTube</a>
+              {yt_btn_html}
             </div>
           </div>
         </div>
@@ -225,17 +230,18 @@ def render_homepage(episodes: list[dict]) -> str:
 
 
 def render_episode_page(ep: dict, episodes: list[dict], index: int) -> str:
-    video_id = extract_youtube_id(ep["youtubeUrl"])
-    embed_url = f"https://www.youtube-nocookie.com/embed/{video_id}"
+    yt_url = (ep.get("youtubeUrl") or "").strip()
+    video_id = extract_youtube_id(yt_url) if yt_url else ""
+    embed_url = f"https://www.youtube-nocookie.com/embed/{video_id}" if video_id else ""
     canonical_url = f"{BASE_URL}/{ep['slug']}/"
     thumb_abs = f"{BASE_URL}/{ep['thumb']}"
     iso_duration = duration_to_iso8601(ep["duration"])
     prompt_id = f"prompt-code-{ep['id']}"
     prompt_heading_id = f"prompt-heading-{ep['id']}"
 
-    json_ld = {
-        "@context": "https://schema.org",
-        "@graph": [
+    graph = []
+    if video_id:
+        graph.append(
             {
                 "@type": "VideoObject",
                 "name": ep["seoTitle"],
@@ -244,13 +250,16 @@ def render_episode_page(ep: dict, episodes: list[dict], index: int) -> str:
                 "uploadDate": f"{ep['date']}T09:00:00-05:00",
                 "duration": iso_duration,
                 "embedUrl": f"https://www.youtube.com/embed/{video_id}",
-                "contentUrl": ep["youtubeUrl"],
+                "contentUrl": yt_url,
                 "publisher": {
                     "@type": "Organization",
                     "name": "Helen's Accounting AI Lab",
                     "url": f"{BASE_URL}/",
                 },
-            },
+            }
+        )
+    graph.extend(
+        [
             {
                 "@type": "HowTo",
                 "name": ep["seoTitle"],
@@ -283,8 +292,36 @@ def render_episode_page(ep: dict, episodes: list[dict], index: int) -> str:
                     },
                 ],
             },
-        ],
-    }
+        ]
+    )
+    json_ld = {"@context": "https://schema.org", "@graph": graph}
+
+    if video_id:
+        video_section_html = f"""        <section class="detail-section" aria-labelledby="video-heading">
+          <h2 id="video-heading">3. Video Walkthrough ({esc(ep['duration'])})</h2>
+          <div class="video-embed">
+            <iframe
+              src="{esc(embed_url)}"
+              title="{esc(ep['seoTitle'])}"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-caption">
+            <span>Prefer watching on YouTube with chapters and comments?</span>
+            <a class="yt-inline-link" href="{esc(yt_url)}" target="_blank" rel="noopener" data-track="watch_video" data-episode-id="{esc(ep['id'])}" data-episode-number="{esc(ep['number'])}">▶ Open {esc(ep['number'])} on YouTube</a>
+          </div>
+        </section>"""
+    else:
+        video_section_html = f"""        <section class="detail-section" aria-labelledby="video-heading">
+          <h2 id="video-heading">3. Video Walkthrough ({esc(ep['duration'])})</h2>
+          <div class="video-caption">
+            <span>Scheduled for release on {esc(ep['date'])} at 9:00 AM EST. Download the practice workbooks and prompt above to test immediately.</span>
+            <a class="yt-inline-link" href="{esc(CHANNEL_URL)}" target="_blank" rel="noopener">▶ Visit Helen's Accounting AI Lab on YouTube</a>
+          </div>
+        </section>"""
 
     files_html = render_file_buttons(ep, prefix="../")
     steps_html = "\n".join(f"          <li>{esc(s)}</li>" for s in ep["howToSteps"])
@@ -389,23 +426,7 @@ def render_episode_page(ep: dict, episodes: list[dict], index: int) -> str:
           <pre class="prompt-box" role="region" aria-labelledby="{esc(prompt_heading_id)}" tabindex="0"><code id="{esc(prompt_id)}">{esc(ep['prompt'])}</code></pre>
         </section>
 
-        <section class="detail-section" aria-labelledby="video-heading">
-          <h2 id="video-heading">3. Video Walkthrough ({esc(ep['duration'])})</h2>
-          <div class="video-embed">
-            <iframe
-              src="{esc(embed_url)}"
-              title="{esc(ep['seoTitle'])}"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-caption">
-            <span>Prefer watching on YouTube with chapters and comments?</span>
-            <a class="yt-inline-link" href="{esc(ep['youtubeUrl'])}" target="_blank" rel="noopener" data-track="watch_video" data-episode-id="{esc(ep['id'])}" data-episode-number="{esc(ep['number'])}">▶ Open {esc(ep['number'])} on YouTube</a>
-          </div>
-        </section>
+{video_section_html}
 
         <section class="detail-section" aria-labelledby="steps-heading">
           <h2 id="steps-heading">4. Step-by-Step Verification Workflow</h2>

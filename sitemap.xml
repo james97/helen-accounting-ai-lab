@@ -2,52 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://james97.github.io/helen-accounting-ai-lab/ep11-year-end-accruals-ap-cutoff-excel/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://james97.github.io/helen-accounting-ai-lab/ep10-ar-aging-report-excel-chatgpt/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep09-combine-multiple-excel-sheets-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep08-pdf-invoice-convert-to-excel-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep07-compare-two-excel-sheets-accounts-payable-reconciliation/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep06-trial-balance-to-financial-statements-excel/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep05-1099-nec-canada-t4a-excel-cleanup-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep04-pdf-bank-statement-to-excel-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep03-bank-reconciliation-excel-template-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep02-clean-bank-credit-card-csv-excel-chatgpt/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://james97.github.io/helen-accounting-ai-lab/ep01-accounts-payable-excel-template-duplicate-invoices/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
 </urlset>
