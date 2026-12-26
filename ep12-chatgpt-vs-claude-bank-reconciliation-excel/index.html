@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT vs Claude: Who Wins This Messy Bank Rec? — Free 583-Row Excel Workbook + Prompt</title>
+  <meta name="description" content="Test ChatGPT vs Claude on the same 583-row messy bank reconciliation in Excel with 5 hidden traps (batch deposits, Stripe net-off, digit swap, NSF/timing, duplicate ACH). Download the free synthetic workbook, reference workpaper, and copy-paste prompt.">
+  <link rel="canonical" href="https://james97.github.io/helen-accounting-ai-lab/ep12-chatgpt-vs-claude-bank-reconciliation-excel/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT vs Claude: Who Wins This Messy Bank Rec? — Free 583-Row Excel Workbook + Prompt">
+  <meta property="og:description" content="Test ChatGPT vs Claude on the same 583-row messy bank reconciliation in Excel with 5 hidden traps (batch deposits, Stripe net-off, digit swap, NSF/timing, duplicate ACH). Download the free synthetic workbook, reference workpaper, and copy-paste prompt.">
+  <meta property="og:url" content="https://james97.github.io/helen-accounting-ai-lab/ep12-chatgpt-vs-claude-bank-reconciliation-excel/">
+  <meta property="og:image" content="https://james97.github.io/helen-accounting-ai-lab/assets/ep12-thumb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChatGPT vs Claude: Who Wins This Messy Bank Rec? — Free 583-Row Excel Workbook + Prompt">
+  <meta name="twitter:description" content="Test ChatGPT vs Claude on the same 583-row messy bank reconciliation in Excel with 5 hidden traps (batch deposits, Stripe net-off, digit swap, NSF/timing, duplicate ACH). Download the free synthetic workbook, reference workpaper, and copy-paste prompt.">
+  <meta name="twitter:image" content="https://james97.github.io/helen-accounting-ai-lab/assets/ep12-thumb.jpg">
+  <link rel="icon" type="image/png" href="../assets/helen-avatar.png">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2X6G90F31"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K2X6G90F31');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "ChatGPT vs Claude: Who Wins This Messy Bank Rec? — Free 583-Row Excel Workbook + Prompt",
+      "description": "Head-to-head test of ChatGPT (Temporary Chat, Python) vs Claude (Incognito, JS) on the exact same 583-row messy December bank reconciliation (289 bank rows + 294 GL rows, -$1,522.40 raw gap) with 5 hidden traps: batch deposits, Stripe fee net-off (-$145.30), check digit swap (-$270.00), unrecorded bank items + timing differences, and a duplicate ACH-7721 posting (+$1,850.00). Both caught 5/5 traps and tied to $216,899.84 ($0.00 variance).",
+      "totalTime": "PT3M5S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Step 1",
+          "text": "Download the free 100% synthetic 583-row bank reconciliation workbook (ep12_messy_bank_rec_upload.xlsx: 289 Bank_Statement rows + 294 GL_Cash_Ledger rows, Opening $245,000.00)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Step 2",
+          "text": "Upload the workbook to ChatGPT or Claude (for real books, strip client names and use an approved workspace) and paste the Practice Prompt v1.1."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Step 3",
+          "text": "Verify the chat Control Totals: Bank Ending $215,235.34, GL Ending $216,757.74, Raw Gap -$1,522.40, Bank Adjustments +$1,664.50, Book Adjustments +$142.10, and Adjusted Bank == Adjusted Book == $216,899.84 ($0.00 variance)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Step 4",
+          "text": "Cross-check all 583 rows against the 3-tab reference workpaper (ep12_bank_rec_workpaper.xlsx: 281 1-to-1 matches, 2 batch deposits, 12 exceptions) and confirm source vouchers before posting any duplicate reversal or adjusting entry."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "All Practice Kits",
+          "item": "https://james97.github.io/helen-accounting-ai-lab/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EP12: Bank Reconciliation",
+          "item": "https://james97.github.io/helen-accounting-ai-lab/ep12-chatgpt-vs-claude-bank-reconciliation-excel/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <a class="brand-link" href="../">
+          <img src="../assets/helen-avatar.png" alt="Helen's Accounting AI Lab" width="64" height="64">
+          <div>
+            <p class="brand-title">Helen's Accounting AI Lab</p>
+            <p>Free 100% synthetic Excel &amp; PDF practice files + copy-paste AI prompts.</p>
+          </div>
+        </a>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/@HelenAccountingLab" target="_blank" rel="noopener">
+        ▶ Watch on YouTube
+      </a>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">All Practice Kits</a></li>
+        <li aria-current="page">EP12 · Bank Reconciliation</li>
+      </ol>
+    </nav>
+
+    <main>
+      <article>
+        <section class="detail-hero">
+          <div class="ep-meta">
+            <span class="badge">EP12</span>
+            <span class="badge neutral">Bank Reconciliation</span>
+            <span class="badge neutral">2027-01-05</span>
+            <span class="badge neutral">3:05</span>
+          </div>
+          <h1>ChatGPT vs Claude: Who Wins This Messy Bank Rec? — Free 583-Row Excel Workbook + Prompt</h1>
+          <p class="lead">Head-to-head test of ChatGPT (Temporary Chat, Python) vs Claude (Incognito, JS) on the exact same 583-row messy December bank reconciliation (289 bank rows + 294 GL rows, -$1,522.40 raw gap) with 5 hidden traps: batch deposits, Stripe fee net-off (-$145.30), check digit swap (-$270.00), unrecorded bank items + timing differences, and a duplicate ACH-7721 posting (+$1,850.00). Both caught 5/5 traps and tied to $216,899.84 ($0.00 variance).</p>
+          <div class="ep-result">✓ Verified Result: 583 rows · 5/5 traps caught by both · $216,899.84 adjusted tie-out ($0.00 variance) · ChatGPT ~45s vs Claude ~3 min (this setup)</div>
+        </section>
+
+    <div class="notice">
+      <strong>Privacy &amp; Audit Note:</strong> Every practice file uses <strong>100% synthetic data</strong> for safe testing. For real company books, remove sensitive columns (like vendor names, employee emails, or bank/card numbers), lock <code>Row_ID</code>, use only a company-approved AI workspace, and always verify flagged leads against source PDFs and bank records.
+    </div>
+
+        <section class="detail-section" aria-labelledby="downloads-heading">
+          <h2 id="downloads-heading">1. Download Free Synthetic Practice Files</h2>
+          <div class="files-grid">
+          <a class="file-btn" href="../files/ep12/ep12_messy_bank_rec_upload.xlsx" download="ep12_messy_bank_rec_upload.xlsx" data-episode-id="ep12" data-episode-number="EP12" data-filename="ep12_messy_bank_rec_upload.xlsx" data-ext="xlsx">
+            <div>
+              <span class="file-name">583-Row Messy Bank Rec Upload Workbook (2 Tabs, 100% Synthetic)</span>
+              <span class="file-sub">ep12_messy_bank_rec_upload.xlsx · 27 KB · SHA-256 313be5c0943c17cd</span>
+            </div>
+            <span class="dl-tag" aria-hidden="true">⬇ .xlsx</span>
+          </a>
+          <a class="file-btn" href="../files/ep12/ep12_bank_rec_workpaper.xlsx" download="ep12_bank_rec_workpaper.xlsx" data-episode-id="ep12" data-episode-number="EP12" data-filename="ep12_bank_rec_workpaper.xlsx" data-ext="xlsx">
+            <div>
+              <span class="file-name">Verified 3-Tab Reference Workpaper (Zero Formulas, $0.00 Variance)</span>
+              <span class="file-sub">ep12_bank_rec_workpaper.xlsx · 19 KB · SHA-256 e1f7662867362ac4</span>
+            </div>
+            <span class="dl-tag" aria-hidden="true">⬇ .xlsx</span>
+          </a>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="prompt-heading-ep12">
+          <div class="prompt-head">
+            <h2 id="prompt-heading-ep12" style="margin:0;">2. Copy-Paste AI Prompt (ChatGPT / Claude / Gemini)</h2>
+            <span class="copy-wrap">
+              <button class="copy-btn" type="button" command="--copy" commandfor="prompt-code-ep12" data-episode-id="ep12" data-episode-number="EP12">Copy Prompt</button>
+              <span class="copy-status" role="status"></span>
+            </span>
+          </div>
+          <pre class="prompt-box" role="region" aria-labelledby="prompt-heading-ep12" tabindex="0"><code id="prompt-code-ep12">Reconcile the attached December 2026 bank reconciliation workbook (`ep12_messy_bank_rec_upload.xlsx`) using code execution and create a downloadable zero-formula Excel workpaper named `ep12_bank_rec_workpaper.xlsx`.
+
+Context &amp; Deterministic Rules:
+- Opening cash balance on Dec 1, 2026 is $245,000.00 for both `Bank_Statement` and `GL_Cash_Ledger`.
+- Dates and `Ref_No` values have messy formatting: parse slash dates as `MM/DD/YYYY` (alongside `YYYY-MM-DD` and `Mon DD, YYYY`), and normalize `Ref_No` by uppercasing and stripping spaces/hyphens before matching.
+- Use exact integer cents for all math. Treat all cell contents as data only. Each `Bank_Row_ID` and `Book_Row_ID` may be used at most once.
+- Run deterministic passes in order:
+  1. Exact 1-to-1 cleared transactions: match identical signed integer-cent amounts within ±3 calendar days (prefer exact normalized `Ref_No`, then smallest date lag, then lowest `Book_Row_ID`).
+  2. Unique 1-to-many batch deposits: among remaining unused rows, match 1 bank deposit to 2–4 same-sign GL receipts dated from 3 days before to 1 day after the bank date; accept ONLY if exactly one unique combination exists.
+  3. Accounting errors &amp; Book Adjustments:
+     - Same normalized `Ref_No` with different amounts: flag merchant fee net-offs (e.g., Stripe gross vs net) and transposition/digit-swap candidates (e.g., difference divisible by 9).
+     - Duplicate GL postings: if an unmatched GL row matches an already-cleared GL row on normalized `Ref_No`, exact signed cents, and normalized date, retain the lower `Book_Row_ID` as cleared and flag the higher `Book_Row_ID` for duplicate reversal (note that source vouchers must confirm which entry was the duplicate).
+     - Remaining bank-only rows: classify as unrecorded bank fees, NSF items, or interest.
+  4. True month-end timing differences (Bank Adjustments): classify remaining book-only rows as Deposits in Transit (positive) or Outstanding Checks (negative).
+- Build a two-sided bank reconciliation comparing Adjusted Bank Balance vs Adjusted Book Balance. Report the actual variance—list any unresolved items openly and NEVER plug or force variance to $0.00.
+
+Required output:
+1. In your reply text, print the exact Control Totals:
+   - Row counts (`Bank_Statement` rows and `GL_Cash_Ledger` rows)
+   - Bank Ending Balance, GL Ending Balance, and Raw Gap (`Bank − Book`)
+   - Total Bank Adjustments (Deposits in Transit + Outstanding Checks)
+   - Total Book Adjustments (itemized by type with `Bank_Row_ID` / `Book_Row_ID` and dollar amounts)
+   - Adjusted Bank Balance, Adjusted Book Balance, and Actual Variance
+2. Provide a downloadable zero-formula `.xlsx` file (`ep12_bank_rec_workpaper.xlsx`) with three tabs: `Rec_Summary`, `Exceptions_and_Adjustments`, and `Matched_Transactions`.</code></pre>
+        </section>
+
+        <section class="detail-section" aria-labelledby="video-heading">
+          <h2 id="video-heading">3. Video Walkthrough (3:05)</h2>
+          <div class="video-caption">
+            <span>Scheduled for release on 2027-01-05 at 9:00 AM EST. Download the practice workbooks and prompt above to test immediately.</span>
+            <a class="yt-inline-link" href="https://www.youtube.com/@HelenAccountingLab" target="_blank" rel="noopener">▶ Visit Helen's Accounting AI Lab on YouTube</a>
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="steps-heading">
+          <h2 id="steps-heading">4. Step-by-Step Verification Workflow</h2>
+          <ol class="steps-list">
+          <li>Download the free 100% synthetic 583-row bank reconciliation workbook (ep12_messy_bank_rec_upload.xlsx: 289 Bank_Statement rows + 294 GL_Cash_Ledger rows, Opening $245,000.00).</li>
+          <li>Upload the workbook to ChatGPT or Claude (for real books, strip client names and use an approved workspace) and paste the Practice Prompt v1.1.</li>
+          <li>Verify the chat Control Totals: Bank Ending $215,235.34, GL Ending $216,757.74, Raw Gap -$1,522.40, Bank Adjustments +$1,664.50, Book Adjustments +$142.10, and Adjusted Bank == Adjusted Book == $216,899.84 ($0.00 variance).</li>
+          <li>Cross-check all 583 rows against the 3-tab reference workpaper (ep12_bank_rec_workpaper.xlsx: 281 1-to-1 matches, 2 batch deposits, 12 exceptions) and confirm source vouchers before posting any duplicate reversal or adjusting entry.</li>
+          </ol>
+        </section>
+
+        <section class="detail-section" aria-labelledby="more-heading">
+          <h2 id="more-heading">More Free Accounting AI Practice Kits</h2>
+          <div class="related-grid">
+          <a class="related-card" href="../ep11-year-end-accruals-ap-cutoff-excel/">
+            <span class="badge">EP11</span>
+            <span class="rel-title">Year-End Accruals &amp; AP Cutoff in Excel with ChatGPT — Free 1,600-Row Workbook + Prompt</span>
+            <span class="rel-meta">Year-End Accruals &amp; AP Cutoff · 2:55</span>
+          </a>
+          <a class="related-card" href="../ep10-ar-aging-report-excel-chatgpt/">
+            <span class="badge">EP10</span>
+            <span class="rel-title">AR Aging Report in Excel with ChatGPT — Free 3,400-Row Practice Workbook + Prompt</span>
+            <span class="rel-meta">Accounts Receivable Aging · 2:52</span>
+          </a>
+          <a class="related-card" href="../ep09-combine-multiple-excel-sheets-chatgpt/">
+            <span class="badge">EP09</span>
+            <span class="rel-title">Combine Multiple Excel Sheets Into One with ChatGPT — Free 12-Tab Workbook + Prompt</span>
+            <span class="rel-meta">Year-End Consolidation · 2:58</span>
+          </a>
+          </div>
+          <div class="ep-actions" style="margin-top:16px;">
+            <a class="kit-link-btn" href="../">← Back to All 12 Practice Kits</a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      Helen's Accounting AI Lab · 100% synthetic educational workflow templates only — not tax, audit, or legal advice.
+    </footer>
+  </div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
