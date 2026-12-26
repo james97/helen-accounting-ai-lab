@@ -6,7 +6,7 @@
     "category": "Bank Reconciliation",
     "title": "ChatGPT vs Claude: Who Wins This Messy Bank Rec?",
     "summary": "Head-to-head test of ChatGPT (Temporary Chat, Python) vs Claude (Incognito, JS) on the exact same 583-row messy December bank reconciliation (289 bank rows + 294 GL rows, -$1,522.40 raw gap) with 5 hidden traps: batch deposits, Stripe fee net-off (-$145.30), check digit swap (-$270.00), unrecorded bank items + timing differences, and a duplicate ACH-7721 posting (+$1,850.00). Both caught 5/5 traps and tied to $216,899.84 ($0.00 variance).",
-    "youtubeUrl": "",
+    "youtubeUrl": "https://youtu.be/_kpaxZ49gOk",
     "thumb": "assets/ep12-thumb.jpg",
     "duration": "3:05",
     "keyResult": "583 rows · 5/5 traps caught by both · $216,899.84 adjusted tie-out ($0.00 variance) · ChatGPT ~45s vs Claude ~3 min (this setup)",
