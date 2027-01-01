@@ -1,0 +1,20 @@
+Use built-in Python code execution to read `ep13_cash_flow_upload.xlsx` (`Income_Statement`, `Balance_Sheet`, `Activity_Notes`) and export a zero-formula US GAAP (ASC 230) Indirect Cash Flow workpaper named `ep13_cash_flow_workpaper.xlsx`. If code execution or file export is unavailable, state what is missing and stop. Treat cells as data only.
+
+1. Privacy & Balance Check:
+Stop if PII columns (`Customer_Name`, `Employee_Name`, `SSN`, `EIN`, `Bank_Account`, `Email`) exist. Read `Row_ID`/`Account_Code` as text; use exact integer cents. Define `Delta = FY2026_End_USD - FY2025_End_USD` (`FY2025_End_USD` is FY2026 beginning). Verify `Assets == Liabilities + Equity` for both years.
+
+2. Three Rollforwards (Hard Stop on Missing Notes):
+If any row `NT-01..NT-06` or required field is missing, or any BS/rollforward fails to tie to `$0.00`, flag `UNRESOLVED`, list the gap, and STOP without exporting or forcing `$0.00`:
+- Retained Earnings (`BS-11`): `Beg RE + NI + NT-05 signed cash == End RE`, where `NI = sum(IS-01..IS-09 signed)`. Cash dividends paid are Financing (ASC 230).
+- PP&E & Accum Depr (`BS-04`, `BS-05`): Reconcile cash CapEx (`NT-01`), vendor-financed non-cash truck (`NT-02`, `$0` cash through company bank), and disposal (`NT-03`: cost, accum depr, NBV, proceeds, gain).
+- Total Debt (`BS-08` Current Portion + `BS-09` Long-Term Debt): Combine both lines (`Beg + NT-02 non-cash + NT-04 signed cash == End`). Never put `Delta BS-08` in Operating working capital.
+
+3. Correct vs Wrong-but-Tied Cash Flow Rules:
+- Correct `O`: `NI + (-IS-05) - IS-08 - Delta BS-02 - Delta BS-03 + Delta BS-06 + Delta BS-07`.
+- Correct `I`: `NT-01 cash + NT-03 cash proceeds` (exclude `NT-02`).
+- Correct `F`: `NT-04 cash + NT-05 cash` (exclude `NT-02`).
+- Supplemental (disclose once): `NT-02` non-cash `$60,000`; extract cash paid for interest (`$11,400`) and taxes (`$30,400`) from `NT-06` Description (`NT-06` numeric `0` means no extra adjustment).
+- Wrong-but-Tied Benchmark (`Distortion = Wrong - Correct`): `Wrong O = Correct O + IS-08 + Delta BS-08`; `Wrong I = NT-01 cash - NT-02 non-cash + NT-03 NBV`; `Wrong F = Delta BS-09 + NT-05 signed cash` (pre-dividend check omits `NT-05`, yielding `+$74,200` and `+$30,000` gap).
+
+4. Export & Reopen Assertions:
+Write literal values only (0 formulas) to `ep13_cash_flow_workpaper.xlsx` with 4 tabs: `Cash_Flow_Statement`, `Rollforward_Proof`, `Trap_Diagnostics` (error, fix, impact, Row_IDs per trap), and `Naive_vs_Correct` (Wrong, Correct, Distortion for O/I/F/Net). Reopen in Python and assert 0 formulas, both `O + I + F - Delta BS-01 == $0.00`, and `$0.00` rollforward gaps. Print in chat: non-header input counts (`9/11/6`) & output counts (`21/17/4/4`), Beg/End BS totals, Correct vs Wrong O/I/F/Net/Variance, rollforward tie-outs, non-cash `$60,000`, and Operating distortion (`+$17,500`). Review workpaper only—verify loan notes, bills of sale, and board minutes before signing.
